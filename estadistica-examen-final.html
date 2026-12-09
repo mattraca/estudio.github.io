@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estadística para Psicología · Estudio Examen Final</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1d2433;--mut:#5d6575;--acc:#b4442b;--blu:#1f4e8c;--ok:#2d7a4f;--bad:#b3261e;--ln:#ddd3bf}
+@media(prefers-color-scheme:dark){:root{--bg:#171a21;--card:#20242d;--ink:#ece8de;--mut:#a3a9b5;--acc:#e0795f;--blu:#7fb0ee;--ok:#6cc596;--bad:#f0877f;--ln:#343a47}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;margin:.2em 0}
+header{padding:18px 16px 0;max-width:900px;margin:auto}header h1{font-size:1.5rem}header p{margin:0;color:var(--mut);font-size:.9rem}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;max-width:900px;margin:auto;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button,.btn{border:1px solid var(--ln);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:.9rem}
+nav button.on,.btn.p{background:var(--blu);color:#fff;border-color:var(--blu)}
+main{max-width:900px;margin:auto;padding:0 16px 60px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h3{color:var(--blu);font-size:1.15rem}ul{padding-left:1.2em;margin:.4em 0}li{margin:.25em 0}
+.f{font-family:Georgia,serif;background:rgba(180,68,43,.09);padding:1px 6px;border-radius:4px}
+.tip{border-left:4px solid var(--acc);padding:4px 10px;background:rgba(180,68,43,.07);margin:8px 0;border-radius:0 6px 6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.ok{border-color:var(--ok);background:rgba(45,122,79,.15)}.opt.bad{border-color:var(--bad);background:rgba(179,38,30,.13)}
+.fb{margin-top:10px;padding:10px;border-radius:8px;background:rgba(31,78,140,.09)}
+input[type=text],input[type=search],select{font:inherit;padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--ink)}
+.fc{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:1.1rem;padding:20px}
+.tag{font-size:.75rem;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blu)}
+.calc{display:none}.calc.on{display:block}
+</style></head><body>
+<header><h1>Estadística para Psicología · Examen Final</h1><p>Repaso integral Unidades 1 a 3 · sin cuenta, sin conexión</p></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+/* ===== CONTENIDO POR UNIDAD (ZITE sem. 1-14 + Pauta Solemne 1 + resumen propio) ===== */
+const U={1:{name:'Unidad 1 · Estadística descriptiva (sem. 1-5)',s:[
+['Variables y su naturaleza',`<ul><li><b>Variable</b>: propiedad que puede variar entre individuos o en el tiempo.</li><li><b>Cualitativas</b>: categorías. Dicotómicas (2: sí/no) y politómicas (3 o más: diagnóstico clínico).</li><li><b>Cuantitativas</b>: números medibles. <b>Discretas</b> (enteros: nº de hijos, sesiones) y <b>continuas</b> (decimales: peso, tiempo de reacción).</li><li><b>VI</b>: la que el investigador manipula o selecciona (causa/predictor). <b>VD</b>: la que se mide como resultado (efecto).</li></ul>`],
+['Niveles de medición',`<ul><li><b>Nominal</b>: categorías sin orden. Válido: frecuencias, moda, Chi².</li><li><b>Ordinal</b>: orden, pero distancias no iguales (Likert, nivel educacional). Válido: mediana, percentiles, Spearman.</li><li><b>Intervalar</b>: orden + distancias iguales, <b>sin cero absoluto</b> (°C, CI). Válido: media, DE, Pearson, t.</li><li><b>Razón</b>: intervalar + <b>cero absoluto</b> (peso, edad, tiempo, conteos). Tiene sentido decir "el doble de".</li></ul><div class="tip">0 °C no es ausencia de temperatura; 0 kg sí es ausencia de peso.</div>`],
+['Distribuciones de frecuencia, tablas y gráficos',`<ul><li>Absoluta <span class="f">fi</span>; relativa <span class="f">hi = fi/N</span>; porcentual <span class="f">hi×100</span>; acumulada <span class="f">Fi</span>.</li><li><b>Tabla de contingencia</b>: cruza dos variables categóricas (base de Chi²). Marginal de fila = suma de la fila.</li><li><b>Barras</b> (separadas): nominal, ordinal, discreta. <b>Circular</b>: pocas categorías. <b>Histograma</b> (unidas) y polígono: cuantitativa continua.</li></ul>`],
+['Tendencia central y variabilidad',`<ul><li><b>Media</b> <span class="f">x̄ = Σxᵢ / n</span>: usa todos los datos, sensible a outliers.</li><li><b>Mediana</b>: datos ordenados; impar → posición (n+1)/2; par → promedio de posiciones n/2 y n/2+1. Resistente a outliers.</li><li><b>Moda</b>: valor más frecuente; única medida para nominales.</li><li><b>Rango</b> = Xmáx − Xmín.</li><li><b>Varianza muestral</b> <span class="f">S² = Σ(xᵢ−x̄)² / (n−1)</span> (corrección de Bessel). Poblacional: <span class="f">σ² = Σ(xᵢ−μ)² / N</span>. <b>DE</b> <span class="f">S = √S²</span>.</li><li><b>CV</b> <span class="f">(S/x̄)×100</span>: compara homogeneidad cuando las medias difieren; menor CV = más homogéneo.</li><li><b>Media con marcas de clase</b>: <span class="f">Σ(marca×f)/n</span>.</li></ul><div class="tip">La suma de las desviaciones respecto a la media siempre da 0 (sirve para verificar).</div>`],
+['Puntaje Z, curva normal e inferencia',`<ul><li><span class="f">Z = (X − x̄)/S</span> (o <span class="f">(X−μ)/σ</span>): a cuántas DE está un dato de la media.</li><li>Regla empírica: 68% en ±1σ, 95% en ±2σ, 99,7% en ±3σ.</li><li><b>Población</b> → parámetros (μ, σ). <b>Muestra</b> → estadígrafos (x̄, S). La inferencia generaliza de muestra a población y siempre tiene margen de error.</li><li><b>IC</b> para la media: <span class="f">x̄ ± Z·(S/√n)</span>; Z=1,96 (95%), 2,576 (99%). Mayor confianza → más amplio; mayor n → más estrecho.</li></ul>`]]},
+2:{name:'Unidad 2 · Inferencia paramétrica (sem. 6-11)',s:[
+['Posición y forma',`<ul><li>Posición del percentil: <span class="f">Lp = (P/100)(n+1)</span>. Q1=P25, Q2=P50=mediana, Q3=P75.</li><li><b>RIQ = Q3 − Q1</b> (50% central). Outliers: bajo Q1−1,5·RIQ o sobre Q3+1,5·RIQ.</li><li><b>Asimetría</b>: ≈0 simétrica; >0 cola derecha (Moda &lt; Mediana &lt; Media); &lt;0 cola izquierda (Media &lt; Mediana &lt; Moda).</li><li><b>Curtosis</b>: ≈0 mesocúrtica; >0 leptocúrtica; &lt;0 platicúrtica. Criterio de normalidad: asimetría y curtosis entre −2 y +2.</li></ul>`],
+['Hipótesis, p-valor y errores',`<ul><li><b>H₁</b> (investigación): afirma efecto, diferencia o relación (direccional o no). <b>H₀</b>: no efecto / no diferencia; es la que se pone a prueba. Se rechaza o no se rechaza, nunca "se acepta".</li><li><b>p-valor</b>: probabilidad de obtener resultados como los observados (o más extremos) si H₀ fuera verdadera. <b>No</b> es la probabilidad de que H₀ sea verdadera.</li><li>Si <span class="f">p &lt; α</span> → se rechaza H₀. Si <span class="f">p ≥ α</span> → no se rechaza. Ejemplo: p=0,03 &lt; 0,05 rechaza; p=0,12 no.</li><li><b>Error Tipo I</b>: rechazar H₀ siendo verdadera (α=0,05 = 5% de riesgo). <b>Tipo II</b>: no rechazar H₀ siendo falsa.</li><li>Usa el α declarado por el estudio (si el plan fija 0,010, se compara con 0,010).</li></ul>`],
+['Pruebas de normalidad',`<ul><li><b>Shapiro-Wilk</b>: n &lt; 50. <b>Kolmogorov-Smirnov</b>: n ≥ 50.</li><li>H₀: los datos se distribuyen normalmente.</li><li><b>p &gt; 0,05</b> → no se rechaza normalidad → paramétrica. <b>p ≤ 0,05</b> → no normal → no paramétrica (criterio ZITE sem. 7).</li><li>No rechazar normalidad no la <i>demuestra</i>; complementar con gráficos y dispersión. Shapiro no verifica independencia ni igualdad de varianzas.</li></ul>`],
+['Correlación de Pearson',`<ul><li>Relación <b>lineal</b> entre dos cuantitativas. <span class="f">−1 ≤ r ≤ +1</span>; r²=varianza explicada.</li><li><span class="f">r = Σ(xᵢ−x̄)(yᵢ−ȳ) / √[Σ(xᵢ−x̄)²·Σ(yᵢ−ȳ)²]</span>.</li><li>Correlación no implica causalidad.</li><li>Formato APA: r(48) = ,65, p &lt; ,001.</li></ul>`],
+['Pruebas t',`<ul><li><b>Una muestra</b>: <span class="f">t = (x̄−μ₀)/(S/√n)</span>, gl = n−1.</li><li><b>Independientes</b> (2 grupos distintos): requiere normalidad, homocedasticidad (Levene: p&gt;0,05 → varianzas iguales), independencia. gl = n₁+n₂−2.</li><li><b>Relacionadas</b> (mismas personas, 2 momentos): D = post − pre; <span class="f">t = D̄/(S_D/√n)</span>, gl = n−1 (n = pares).</li></ul>`],
+['ANOVA de un factor',`<ul><li>Compara medias de <b>3 o más grupos independientes</b>. H₀: μ₁=μ₂=…=μₖ.</li><li><span class="f">F = MC entre / MC dentro</span>; gl entre = k−1; gl dentro = N−k; gl total = N−1.</li><li>F significativo → al menos dos grupos difieren; <b>post hoc</b> (Tukey, Bonferroni) para saber cuáles.</li></ul>`],
+['Reporte de resultados (APA)',`<ul><li>Descriptivos: M, DE y n por grupo. Inferenciales: prueba, estadístico, gl y p. Ej.: t(58) = −5,23, p &lt; ,001; F(2, 87) = 16,875.</li><li>Discusión: interpretar según hipótesis, comparar con estudios previos, explicar razones, limitaciones y futuras investigaciones.</li></ul>`],
+['Spearman y Chi²',`<ul><li><b>Spearman (ρ)</b>: alternativa a Pearson; usa rangos; relaciones monótonas; no requiere normalidad. <span class="f">ρ = 1 − 6Σd² / [n(n²−1)]</span>.</li><li><b>Chi²</b>: asociación entre dos categóricas. <span class="f">χ² = Σ(fo−fe)²/fe</span>; <span class="f">fe = total fila × total columna / N</span>; gl = (filas−1)(columnas−1). Condición: no más del 20% de fe &lt; 5.</li><li>Usar no paramétricas si: no hay normalidad, variables ordinales, n muy pequeño u outliers extremos (menor potencia).</li></ul>`]]},
+3:{name:'Unidad 3 · No paramétricas e integración (sem. 12-14)',s:[
+['U de Mann-Whitney',`<ul><li>Alternativa a t independientes; compara <b>2 grupos independientes</b> con rangos. No requiere normalidad ni homocedasticidad.</li><li><span class="f">U₁ = n₁n₂ + n₁(n₁+1)/2 − R₁</span>; <span class="f">U₂ = n₁n₂ − U₁</span>; se usa el menor.</li><li>H₀: las distribuciones de ambos grupos son iguales.</li><li><b>Cuidado</b>: sin formas de distribución comparables, no se lee automáticamente como diferencia de medianas ni de medias.</li></ul>`],
+['Wilcoxon',`<ul><li>Alternativa a t relacionada (<b>2 mediciones de las mismas personas</b>).</li><li>Pasos: D = post − pre; eliminar D=0; rangos de |D|; T⁺ y T⁻; <span class="f">T = min(T⁺, T⁻)</span>.</li><li>H₀: la distribución de las diferencias es simétrica en torno a 0.</li></ul>`],
+['Kruskal-Wallis',`<ul><li>Alternativa a ANOVA: <b>3 o más grupos independientes</b> con rangos.</li><li><span class="f">H = [12/(N(N+1))]·Σ(Rⱼ²/nⱼ) − 3(N+1)</span>; gl = k−1.</li><li>H significativo → comparaciones por pares (U de Mann-Whitney con Bonferroni). El resultado global no dice qué pares difieren.</li></ul>`],
+['Equivalencias y árbol de decisión',`<ul><li>t independientes ↔ U de Mann-Whitney · t relacionada ↔ Wilcoxon · ANOVA ↔ Kruskal-Wallis · Pearson ↔ Spearman. Chi² no tiene equivalente paramétrico.</li><li><b>Pasos</b>: (1) ¿cuántos grupos? (2) ¿independientes o relacionados? (3) ¿VD categórica o cuantitativa? (4) ¿normalidad? (5) sí → paramétrica; no → no paramétrica.</li><li>2 independientes: normal → t; no normal → U; categórica → Chi². 3+ independientes: ANOVA+post hoc / KW+pares / Chi².</li><li>2 variables: ambas cuantitativas+normal → Pearson; no normal o alguna ordinal → Spearman; ambas categóricas → Chi².</li></ul>`],
+['Checklist de interpretación',`<ul><li>¿p &lt; α? ¿Reporté el estadístico con gl? ¿Interpreté la dirección? ¿Comparé con estudios previos? ¿Mencioné limitaciones?</li><li>Diseño: sin asignación aleatoria hay autoselección y confusión; la causalidad requiere diseño, no solo p. Muestreo aleatorio (generalizar) y asignación aleatoria (causalidad) cumplen funciones distintas.</li><li>Comparar dos grupos distintos no equivale a medir el cambio de cada persona.</li></ul>`]]}};
+/* ===== TARJETAS [unidad, frente, reverso] ===== */
+const C=[[1,'Tipos de variables cuantitativas','Discretas (enteros: nº de hijos) y continuas (decimales: peso, tiempo de reacción).'],[1,'Intervalar vs razón','Ambas con distancias iguales; solo razón tiene cero absoluto (permite "el doble de").'],[1,'¿Qué medida usar con una variable ordinal?','Mediana y moda (percentiles, Spearman).'],[1,'Varianza muestral','S² = Σ(xᵢ−x̄)²/(n−1). DE = √S².'],[1,'¿Cuándo usar el CV?','Para comparar homogeneidad cuando las medias son distintas. CV=(S/x̄)×100; menor CV = más homogéneo.'],[1,'Regla empírica','68% (±1σ), 95% (±2σ), 99,7% (±3σ).'],[1,'Puntaje Z','Z=(X−x̄)/S: cuántas DE se aleja el dato de la media.'],[1,'Histograma vs barras','Histograma: continua, barras unidas. Barras: nominal/ordinal/discreta, separadas.'],[1,'IC 95% para la media','x̄ ± 1,96·S/√n. Mayor n → más estrecho; mayor confianza → más amplio.'],[1,'Población vs muestra','Población: parámetros (μ, σ). Muestra: estadígrafos (x̄, S).'],
+[2,'Regla de decisión con p','p < α → se rechaza H₀; p ≥ α → no se rechaza (nunca se "acepta").'],[2,'Error tipo I','Rechazar H₀ siendo verdadera; su riesgo es α.'],[2,'¿Qué es el p-valor?','Probabilidad de resultados tan extremos como los observados si H₀ fuera verdadera. No es P(H₀).'],[2,'Shapiro-Wilk vs K-S','Shapiro-Wilk: n<50. K-S: n≥50. p>0,05 → normal → paramétrica; p≤0,05 → no paramétrica.'],[2,'Asimetría positiva','Cola derecha; Moda < Mediana < Media; As>0.'],[2,'RIQ','Q3−Q1: contiene el 50% central.'],[2,'t independientes: gl','n₁+n₂−2. Levene p>0,05 → varianzas iguales.'],[2,'t relacionada','Mismas personas en 2 momentos; D=post−pre; gl=n−1.'],[2,'ANOVA: gl','Entre k−1; dentro N−k; total N−1. F significativo → post hoc (Tukey).'],[2,'Pearson vs Spearman','Pearson: lineal, requiere normalidad. Spearman: rangos, monótona, sin normalidad.'],[2,'Chi²','Asociación entre 2 categóricas; fe=fila×col/N; gl=(f−1)(c−1).'],
+[3,'Equivalencias paramétrica ↔ no paramétrica','t indep ↔ U · t relac ↔ Wilcoxon · ANOVA ↔ Kruskal-Wallis · Pearson ↔ Spearman.'],[3,'U de Mann-Whitney: advertencia','Compara rangos de 2 grupos independientes; sin formas comparables no equivale a diferencia de medianas/medias.'],[3,'Kruskal-Wallis: gl y seguimiento','gl=k−1. Si es significativo, pares con U + Bonferroni.'],[3,'Wilcoxon: pasos','D=post−pre, descartar D=0, rangos de |D|, T=min(T⁺,T⁻).'],[3,'3 grupos independientes, VD cuantitativa, no normal','Kruskal-Wallis + comparaciones por pares.'],[3,'Significativo ≠ causal','Sin asignación aleatoria, la autoselección y los confusores impiden atribuir causalidad.'],[3,'Muestreo aleatorio vs asignación aleatoria','Muestreo → generalizar a la población. Asignación → inferir causalidad.']];
+/* ===== PREGUNTAS [unidad, enunciado, opciones, correcta(0-based), explicación] ===== */
+const Q=[
+[1,'El número de sesiones asistidas y el diagnóstico clínico (depresión, ansiedad, TDAH) son, respectivamente:',['Cuantitativa discreta y cualitativa nominal','Cuantitativa continua y cualitativa ordinal','Cualitativa ordinal y cuantitativa discreta','Cuantitativa discreta y cualitativa dicotómica'],0,'Las sesiones son enteros (discreta). El diagnóstico tiene 3+ categorías sin orden (nominal politómica).'],
+[1,'Una escala Likert (1-5) se clasifica como:',['Nominal','Ordinal','Intervalar','De razón'],1,'Tiene orden pero no distancias necesariamente iguales.'],
+[1,'¿Por qué 40 °C no es "el doble de calor" que 20 °C?',['Es nivel de razón','El cero es arbitrario (intervalar)','Es ordinal','Es nominal'],1,'En el nivel intervalar no hay cero absoluto, por eso no se puede multiplicar ni dividir con sentido.'],
+[1,'Distribución asimétrica con valores extremos. La mejor medida de tendencia central es:',['Media','Moda','Mediana','Rango'],2,'La mediana es resistente a valores extremos.'],
+[1,'La varianza muestral se calcula dividiendo la suma de cuadrados por:',['N','n−1','n+1','n/2'],1,'Corrección de Bessel: S² = Σ(xᵢ−x̄)²/(n−1).'],
+[1,'Grupo A: media 25, S=3. Grupo B: media 40, S=5. Respecto a la homogeneidad relativa:',['A mucho más homogéneo','B mucho más homogéneo','Son muy similares (CV 12% vs 12,5%)','No se puede comparar'],2,'CV_A=3/25×100=12%; CV_B=5/40×100=12,5%.'],
+[1,'Media = 35, mediana = 40, moda = 42. La distribución tiene:',['Asimetría positiva','Simetría','Asimetría negativa','Curtosis positiva'],2,'Media < Mediana < Moda: cola izquierda, asimetría negativa.'],
+[1,'Media 50, DE 10, distribución normal. ¿Qué intervalo contiene ≈95% de los datos?',['[40, 60]','[30, 70]','[20, 80]','[45, 55]'],1,'50 ± 2(10) = [30, 70].'],
+[1,'Para una variable cuantitativa continua se usa:',['Gráfico circular','Gráfico de barras separadas','Histograma o polígono','Tabla de contingencia'],2,'Barras unidas por continuidad.'],
+[1,'Para explorar la relación entre dos variables cualitativas se construye:',['Histograma','Tabla de contingencia','Diagrama de caja','Polígono'],1,'Cruza ambas variables simultáneamente.'],
+[1,'Si aumenta el tamaño muestral (n), manteniendo lo demás, el IC:',['Se ensancha','Se estrecha','No cambia','Se vuelve sesgado'],1,'IC = x̄ ± Z·S/√n: mayor n, menor margen.'],
+[1,'CI poblacional: media 100, DE 15. Un puntaje de 70 tiene Z =',['−1','−2','−3','+2'],1,'Z=(70−100)/15=−2: está 2 DE bajo la media.'],
+[2,'Con p = 0,03 y α = 0,05:',['No se rechaza H₀','Se rechaza H₀','H₀ es verdadera con 3%','Se acepta H₀'],1,'p < α → se rechaza H₀.'],
+[2,'Shapiro-Wilk entrega p = 0,004 en un grupo (n=25). Corresponde:',['Prueba paramétrica','Prueba no paramétrica','Aumentar α','Normalidad confirmada'],1,'p ≤ 0,05 → se rechaza normalidad → no paramétrica.'],
+[2,'Con una muestra de 120 estudiantes, la prueba de normalidad recomendada es:',['Shapiro-Wilk','Kolmogorov-Smirnov','Levene','Chi²'],1,'K-S para n ≥ 50; Shapiro-Wilk para n < 50.'],
+[2,'Hipótesis nula correcta para una correlación sueño-rendimiento:',['Existe correlación significativa','No existe correlación entre sueño y rendimiento','El sueño causa el rendimiento','La media de sueño es mayor'],1,'H₀ es la ausencia de relación.'],
+[2,'Asimetría positiva (As > 0) implica:',['Media < Mediana < Moda','Moda < Mediana < Media','Media = Mediana = Moda','Cola izquierda más larga'],1,'La cola derecha arrastra la media hacia arriba.'],
+[2,'El RIQ es:',['Q3 − Q1','Xmáx − Xmín','Q2 − Q1','P90 − P10'],0,'Contiene el 50% central.'],
+[2,'Dos grupos de 30 personas distintas, t para muestras independientes: gl =',['29','30','58','60'],2,'gl = n₁+n₂−2 = 58.'],
+[2,'Mismos pacientes antes y después de una terapia. Prueba paramétrica adecuada (con normalidad):',['t independientes','t relacionada','ANOVA','Chi²'],1,'Dos mediciones de las mismas personas.'],
+[2,'Un ANOVA con k=3 grupos es significativo. Lo correcto es:',['Concluir que los 3 difieren entre sí','Hacer post hoc (Tukey/Bonferroni) para saber cuáles difieren','Repetir con t por pares sin ajuste','Rechazar la normalidad'],1,'F significativo indica que al menos dos difieren; el post hoc identifica cuáles.'],
+[2,'Spearman se diferencia de Pearson porque:',['Exige normalidad','Usa rangos y capta relaciones monótonas','Solo sirve para nominales','Siempre da valores positivos'],1,'Es no paramétrica y trabaja con rangos.'],
+[2,'Tabla de contingencia de 3 filas × 2 columnas: los gl de Chi² son:',['2','3','5','6'],0,'(3−1)(2−1) = 2.'],
+[2,'Un estudio informa r = 0,25; p = 0,080 con α = 0,05. Es correcto:',['Hay 8% de probabilidad de que H₀ sea verdadera','No se alcanza significación; la correlación muestral sigue siendo positiva (0,25)','Se demostró correlación nula','Es significativa porque r es positivo'],1,'p ≥ α no rechaza H₀; no demuestra que la correlación poblacional sea cero.'],
+[2,'Error tipo I es:',['No rechazar H₀ siendo falsa','Rechazar H₀ siendo verdadera','Aceptar H₁ siendo verdadera','Usar la prueba equivocada'],1,'Su probabilidad máxima es α.'],
+[3,'La alternativa no paramétrica a t para muestras independientes es:',['Wilcoxon','U de Mann-Whitney','Kruskal-Wallis','Spearman'],1,'Compara 2 grupos independientes usando rangos.'],
+[3,'La alternativa no paramétrica a t relacionada es:',['U de Mann-Whitney','Kruskal-Wallis','Wilcoxon','Chi²'],2,'Compara 2 mediciones relacionadas por rangos de diferencias.'],
+[3,'3 grupos independientes, VD cuantitativa sin normalidad. Corresponde:',['ANOVA','Kruskal-Wallis + comparaciones por pares','t independientes','Pearson'],1,'KW es la alternativa no paramétrica al ANOVA.'],
+[3,'Kruskal-Wallis con 4 grupos: sus grados de libertad son:',['2','3','4','N−4'],1,'gl = k−1 = 3.'],
+[3,'Dos variables cuantitativas, una sin normalidad. Corresponde:',['Pearson','Spearman','Chi²','U de Mann-Whitney'],1,'Spearman es la alternativa a Pearson.'],
+[3,'Dos variables categóricas. La prueba de asociación es:',['Chi²','Pearson','Wilcoxon','ANOVA'],0,'Chi² compara frecuencias observadas y esperadas.'],
+[3,'Una U de Mann-Whitney significativa (p=0,0038) entre dos grupos de voluntarios con asimetrías distintas permite concluir:',['Que las medianas difieren exclusivamente','Hay diferencias en rangos entre grupos; sin formas comparables no se lee solo como medianas, ni como efecto causal','Que el programa causó la mejora en cada participante','Que se confirmó la igualdad de varianzas'],1,'U compara rangos; la autoselección impide causalidad y no mide cambio individual.'],
+[3,'Un plan fija α = 0,010. Un resultado con p = 0,0248:',['Es significativo (<0,05)','No alcanza el umbral declarado; no demuestra que la relación poblacional sea cero','Demuestra H₀','Es significativo si es Spearman'],1,'Se compara con el α del plan (0,010), no con 0,05.']
+];
+/* ===== CÁLCULOS [unidad, enunciado, respuesta, tolerancia, procedimiento] ===== */
+const K=[
+[1,'Datos: 2, 4, 4, 6, 9. Calcula la <b>media</b>.',5,0.01,'25/5 = 5.'],
+[1,'Mismos datos (2, 4, 4, 6, 9): calcula la <b>desviación estándar muestral</b> (2 decimales).',2.65,0.02,'Desv.: −3,−1,−1,1,4 → cuadrados 9+1+1+1+16=28; S²=28/4=7; S=√7=2,65.'],
+[1,'Mediana de 2, 3, 8, 12, 27, 32.',10,0.01,'n par: (8+12)/2 = 10.'],
+[1,'Ciencias de la Salud (n=20): Bajo 4 (marca 2,5), Medio 9 (marca 6), Alto 7 (marca 9). Media con marcas de clase.',6.35,0.01,'(2,5·4 + 6·9 + 9·7)/20 = 127/20 = 6,35.'],
+[1,'Z de un puntaje 70 con media 100 y DE 15.',-2,0.01,'(70−100)/15 = −2,00.'],
+[1,'CV (%) de un grupo con media 25 y S = 3.',12,0.01,'3/25×100 = 12%.'],
+[2,'Prueba t una muestra: n=25, x̄=95, S=15, μ₀=100. Calcula t (2 decimales).',-1.67,0.02,'t=(95−100)/(15/√25)=−5/3=−1,67; gl=24.'],
+[2,'ANOVA con k=3 grupos y N=60: ¿gl dentro de grupos?',57,0.01,'N−k = 60−3 = 57.'],
+[2,'t independientes, n₁=12 y n₂=15: gl.',25,0.01,'12+15−2 = 25.']];
+/* ===== NAVEGACIÓN ===== */
+const T=[['u1','Unidad 1'],['u2','Unidad 2'],['u3','Unidad 3'],['qz','Ensayo final'],['fc','Tarjetas y repaso']];
+let cur='u1';
+function nav(){$('#nav').innerHTML=T.map(([k,n])=>`<button class="${k==cur?'on':''}" onclick="go('${k}')">${n}</button>`).join('')}
+function go(k){cur=k;nav();render();scrollTo(0,0)}
+function render(){if(cur[0]=='u')unit(+cur[1]);else if(cur=='qz')quiz();else cards()}
+function unit(n){$('#app').innerHTML=`<h2>${U[n].name}</h2>`+U[n].s.map(([t,h])=>`<div class="card"><h3>${t}</h3>${h}</div>`).join('')+`<p><button class="btn" onclick="go('qz');setUnit(${n})">Practicar esta unidad →</button></p>`}
+/* ===== ENSAYO ===== */
+let st={f:'all',pool:[],i:0,sc:0,done:false,ans:{},res:{}};
+const shuf=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function setUnit(n){st.f=String(n);startQ()}
+function startQ(){const p=Q.map((q,i)=>i).filter(i=>st.f=='all'||Q[i][0]==+st.f);st.pool=shuf(p);st.i=0;st.sc=0;st.done=false;st.picked=null;st.res={};render()}
+function quiz(){
+ if(!st.pool.length)st.pool=shuf(Q.map((q,i)=>i));
+ let h=`<h2>Ensayo de Examen Final</h2><div class="row"><label>Filtrar: <select onchange="st.f=this.value;startQ()">${[['all','Todas las unidades'],['1','Unidad 1'],['2','Unidad 2'],['3','Unidad 3']].map(([v,n])=>`<option value="${v}" ${st.f==v?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn" onclick="startQ()">Reiniciar / mezclar</button></div>`;
+ if(st.done){const t=st.pool.length;h+=`<div class="card"><h3>Resultado: ${st.sc} / ${t} (${Math.round(st.sc/t*100)}%)</h3>`+[1,2,3].map(u=>{const ids=st.pool.filter(i=>Q[i][0]==u);if(!ids.length)return'';const ok=ids.filter(i=>st.res[i]).length;return`<p>Unidad ${u}: ${ok}/${ids.length}</p>`}).join('')+`<button class="btn p" onclick="startQ()">Intentar de nuevo</button></div>`}
+ else{const q=Q[st.pool[st.i]],pk=st.picked;
+  h+=`<div class="bar"><i style="width:${st.i/st.pool.length*100}%"></i></div><p class="tag">Pregunta ${st.i+1} de ${st.pool.length} · Unidad ${q[0]} · Puntaje ${st.sc}</p><div class="card"><b>${q[1]}</b>`+q[2].map((o,j)=>`<button class="btn opt ${pk!=null?(j==q[3]?'ok':j==pk?'bad':''):''}" ${pk!=null?'disabled':''} onclick="pick(${j})">${'ABCDE'[j]}) ${o}</button>`).join('');
+  if(pk!=null)h+=`<div class="fb"><b>${pk==q[3]?'✔ Correcto':'✘ Incorrecto'}</b> · Correcta: ${'ABCDE'[q[3]]}. ${q[4]}<br><span class="tag">Tema: Unidad ${q[0]}</span></div><p><button class="btn p" onclick="nextQ()">${st.i+1<st.pool.length?'Siguiente →':'Ver resultado'}</button></p>`;
+  h+='</div>'}
+ h+=`<h2 style="margin-top:28px">Ejercicios de cálculo</h2>`+K.map((k,i)=>`<div class="card"><span class="tag">Unidad ${k[0]}</span><p>${k[1]}</p><div class="row"><input type="text" id="k${i}" inputmode="decimal" placeholder="Tu respuesta"><button class="btn" onclick="chk(${i})">Comprobar</button></div><div id="kf${i}"></div></div>`).join('')
+ +`<div class="card"><h3>Calculadora básica</h3><div class="row"><input type="text" id="ce" placeholder="Ej: sqrt(28/4)" style="flex:1"><button class="btn" onclick="calc()">=</button></div><div id="cr" class="tip">Admite + − * / ^ ( ) y sqrt( ).</div></div>`;
+ $('#app').innerHTML=h}
+function pick(j){st.picked=j;const i=st.pool[st.i];st.res[i]=j==Q[i][3];if(st.res[i])st.sc++;quiz()}
+function nextQ(){st.picked=null;if(st.i+1<st.pool.length)st.i++;else st.done=true;quiz()}
+function chk(i){const k=K[i],v=parseFloat($('#k'+i).value.replace(',','.'));const ok=!isNaN(v)&&Math.abs(v-k[2])<=k[3];$('#kf'+i).innerHTML=`<div class="fb"><b>${ok?'✔ Correcto':'✘ Revisa'}</b> · Respuesta: ${String(k[2]).replace('.',',')}. ${k[4]}</div>`}
+function calc(){const raw=$('#ce').value.replace(/,/g,'.').replace(/\^/g,'**');if(!/^[0-9+\-*\/().\s]*$/.test(raw.replace(/sqrt/g,''))){$('#cr').textContent='Expresión no válida';return}try{const r=Function('"use strict";return ('+raw.replace(/sqrt/g,'Math.sqrt')+')')();$('#cr').textContent='= '+(Math.round(r*1e6)/1e6)}catch(e){$('#cr').textContent='Expresión no válida'}}
+/* ===== TARJETAS ===== */
+let fs={u:'all',q:'',i:0,flip:false,mode:'fc'};
+function cards(){
+ const L=C.filter(c=>(fs.u=='all'||c[0]==+fs.u)&&(c[1]+c[2]).toLowerCase().includes(fs.q.toLowerCase()));
+ if(fs.i>=L.length)fs.i=0;
+ let h=`<h2>Tarjetas de estudio y repaso general</h2><div class="row"><select onchange="fs.u=this.value;fs.i=0;fs.flip=false;cards()">${[['all','Todas las unidades'],['1','Unidad 1'],['2','Unidad 2'],['3','Unidad 3']].map(([v,n])=>`<option value="${v}" ${fs.u==v?'selected':''}>${n}</option>`).join('')}</select><input type="search" id="sq" placeholder="Buscar (p-valor, Z, ANOVA…)" value="${fs.q}" oninput="fs.q=this.value;fs.i=0;fs.flip=false;cards();$('#sq').focus()"><button class="btn ${fs.mode=='fc'?'p':''}" onclick="fs.mode='fc';cards()">Flashcards</button><button class="btn ${fs.mode=='ls'?'p':''}" onclick="fs.mode='ls';cards()">Lista rápida</button></div>`;
+ if(!L.length)h+='<p>Sin resultados.</p>';
+ else if(fs.mode=='fc'){const c=L[fs.i];h+=`<p class="tag">Tarjeta ${fs.i+1} de ${L.length} · Unidad ${c[0]}</p><div class="card fc" onclick="fs.flip=!fs.flip;cards()">${fs.flip?c[2]:`<b>${c[1]}</b>`}</div><div class="row"><button class="btn" onclick="fs.i=(fs.i-1+${L.length})%${L.length};fs.flip=false;cards()">← Anterior</button><button class="btn" onclick="fs.flip=!fs.flip;cards()">Voltear</button><button class="btn p" onclick="fs.i=(fs.i+1)%${L.length};fs.flip=false;cards()">Siguiente →</button><button class="btn" onclick="C.sort(()=>Math.random()-.5);fs.i=0;fs.flip=false;cards()">Mezclar</button></div>`}
+ else h+=L.map(c=>`<div class="card"><span class="tag">Unidad ${c[0]}</span><br><b>${c[1]}</b><br>${c[2]}</div>`).join('');
+ $('#app').innerHTML=h}
+nav();render();
+</script></body></html>
